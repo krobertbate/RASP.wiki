@@ -1,13 +1,30 @@
 # Programmer Commands
 These commands get information about the programmer, reset the programmer or update the firmware.
 
-| Name | Command ID | Description | Implemented |
-| ---- | ---------- | ----------- | ----------- |
-| [Version](#Version) | 0 | Get the version, board id and unique id | Yes |
-| [Get Communication Characteristics](#Get-Communication-Characteristics) | 1 | Get the maximum size command | Yes |
-| [GetNumberOfPorts](#Get-Number-Of-Ports) | 2 | Get the number of ports this programmer supports | Yes |
-| [Reset](#Reset) | 3 | Reset the programmer | Yes |
-| [Run Bootloader](#Run-Bootloader) | 4 | Switch execution to the bootloader | Yes |
+| Name | Command ID | Description |
+| ---- | ---------- | ----------- |
+| [NoOp](#NoOp) | 0 | No Operation |
+| [Version](#Version) | 1 | Get the version, board id and unique id |
+| [Get Communication Characteristics](#Get-Communication-Characteristics) | 2 | Get the maximum size command |
+| [GetNumberOfPorts](#Get-Number-Of-Ports) | 3 | Get the number of ports this programmer supports |
+| [Reset](#Reset) | 4 | Reset the programmer |
+| [Run Bootloader](#Run-Bootloader) | 5 | Switch execution to the bootloader |
+
+
+## NoOp
+
+This command does not perform any operation. The command contains just the minimum fields, the command size and command id. While the command is not expected to be sent, the reply will be used to reset the timeout timers.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|command_size|uint|2|Size of the command including the command size word (4)|
+|2|command_id|uint|2|Command id (0)|
+
+The reply contains no additional information. The error field will always be kNOERROR (0).
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|reply_size|uint|2|Size of the reply including the reply size word (6)|
+|2|command_id|uint|2|Command id that is being replied to (0)|
+|4|error|int|2|The error response of the command (0)|
 
 ## Version
 
@@ -15,13 +32,13 @@ This command requests the return of the version, a product id, the serial number
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (4)|
-|2|command_id|uint|2|Command id (0)
+|2|command_id|uint|2|Command id (1)
 
 The reply contains the product id (which is also the USB pid), the version of the firmware (major, minor, bug fix and build numbers). Optionally includes are a serial number of variable length and the name of the programmer. The error field will always be kNOERROR (0).
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (14+serial_count+name_count)|
-|2|command_id|uint|2|Command id that is being replied to (0)|
+|2|command_id|uint|2|Command id that is being replied to (1)|
 |4|error|int|2|The error response of the command (0)|
 |6|product|uint|2|product number (TED number)|
 |8|major|uint|1|Major version number|
@@ -39,13 +56,13 @@ This command requests the maximum size of a command. The command contains just t
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (4)|
-|2|command_id|uint|2|Command id (1)|
+|2|command_id|uint|2|Command id (2)|
 
 The reply contains the maximum command size that this programmer supports. The error field will always be kNOERROR (0).
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (8)|
-|2|command_id|uint|2|Command id that is being replied to (1)|
+|2|command_id|uint|2|Command id that is being replied to (2)|
 |4|error|int|2|The error response of the command (0)|
 |6|packet_size|uint|2|the maximum size of the command in bytes|
 
@@ -55,13 +72,13 @@ This command requests the maximum size of a command. The command contains just t
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (4)|
-|2|command_id|uint|2|Command id (2)|
+|2|command_id|uint|2|Command id (3)|
 
 The reply contains the number of ports that this programmer supports. The error field will always be kNOERROR (0).
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (8)|
-|2|command_id|uint|2|Command id that is being replied to (2)|
+|2|command_id|uint|2|Command id that is being replied to (3)|
 |4|error|int|2|The error response of the command (0)|
 |6|number_of_ports|uint|2|the number of ports in this programmer|
 
@@ -71,7 +88,7 @@ The reset command forces the programmer to reset itself. There will not be any r
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (6)|
-|2|command_id|uint|2|Command id (3)|
+|2|command_id|uint|2|Command id (4)|
 
 ## Run Bootloader
 
@@ -79,5 +96,5 @@ The run bootloader command forces the programmer to switch execution to the boot
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (8)|
-|2|command_id|uint|2|Command id (4)|
+|2|command_id|uint|2|Command id (5)|
 |4|access_code|uint|4|Access code to enable bootloader|
