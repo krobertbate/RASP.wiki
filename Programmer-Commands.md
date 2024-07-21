@@ -1,4 +1,3 @@
-# Programmer Commands
 These commands get information about the programmer, reset the programmer or update the firmware.
 
 | Name | Command ID | Description |
