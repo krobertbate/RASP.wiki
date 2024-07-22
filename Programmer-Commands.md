@@ -39,7 +39,7 @@ The reply contains the product id (which is also the USB pid), the version of th
 |0|reply_size|uint|2|Size of the reply including the reply size word (14+serial_count+name_count)|
 |2|command_id|uint|2|Command id that is being replied to (1)|
 |4|error|int|2|The error response of the command (0)|
-|6|product|uint|2|product number (TED number)|
+|6|product|uint|2|product number|
 |8|major|uint|1|Major version number|
 |9|minor|uint|1|Minor version number|
 |10|bug|uint|1|Bug fix number|
