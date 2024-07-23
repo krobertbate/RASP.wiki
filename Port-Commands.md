@@ -192,16 +192,16 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown feature.
 Port features control the port hardware and when they are set, change the port hardware immediately. Not all features will be available on all ports.
 | Name | Feature ID | Description|
 |-|-|-|
-|PortVoutPullupSelection | 0 | Which pull-up is used on Vout (uint) <br /> 0 = off <br /> > 0 = hardware specific|
-|PortVoutPulldownSelection | 1 | Which pulldown is used on Vout (uint) <br /> 0 = off <br /> > 0 = hardware specific|
+|PortVoutPullupSelection | 0 | Which pull-up is used on Vout (uint) <br> 0 = off <br> > 0 = hardware specific|
+|PortVoutPulldownSelection | 1 | Which pulldown is used on Vout (uint) <br> 0 = off <br> > 0 = hardware specific|
 |PortVoutPullupVoltage | 2 | What voltage is used on the Vout pull-up (float)|
 |PortInputThreshold | 3 | The input threshold voltage (float)|
 |PortInputHysteresis | 4 | The input hysteresis voltage (float)|
 |PortGPIOEnable | 5 | Enable Port GPIOs.  When disabled, the lines are High-Z. (bool)|
-|PortGPIOPullupSelection | 6 | Which pull-up is used on the Port GPIO bus (uint)<br /> 0 = off<br /> > 0 = hardware specific<br /> Only when Port GPIOs are enabled.|
+|PortGPIOPullupSelection | 6 | Which pull-up is used on the Port GPIO bus (uint)<br> 0 = off<br> > 0 = hardware specific<br> Only when Port GPIOs are enabled.|
 |PortGPIOVoltage | 7 | GPIO voltage (float)|
 |PortI2CEnable | 8 | Enable Port I2C bus. When disabled, the lines are High-Z except if the lines are also Port GPIOs then they are switched to Port GPIO control. (bool)
-|PortI2CPullupSelection | 9 | Which pull-up is used on the Port I2C bus (uint) <br /> 0 = off <br /> > 0 = hardware specific <br /> Only when Port I2C is enabled.|
+|PortI2CPullupSelection | 9 | Which pull-up is used on the Port I2C bus (uint) <br> 0 = off <br> > 0 = hardware specific <br> Only when Port I2C is enabled.|
 |PortI2CVoltage | 10 | Port I2C Bus voltage (float)|
 |PortSPIEnable | 11 | Enable Port SPI bus. When disabled, the lines are High-Z except if the lines are also Port GPIOs then they are switched to Port GPIO control. (bool)|
 |PortSPIVoltage | 12 | SPI Bus voltage (float)|
