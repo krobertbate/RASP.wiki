@@ -8,42 +8,7 @@ The device is a construct that contains the communication parameters needed to t
 | [Destroy Device](#destroy-device) | 1000 | Destroy a previously created device |
 | [Get Devices](#get-devices) | 211 | Get the current list of devices |
 
-## Device Parameter Commands
-
-| Name | Command ID | Description |
-| ---- | ---------- | ----------- |
-| [Set Parameter](#Set-Parameter) | 1010 | Set a device parameter value |
-| [Get Parameter](#Get-Parameter) | 1011 | Get a device parameter value |
-| [Get Parameter Characteristics](#Get-Parameter-Characteristics) | 1012 | Get a device parameter characteristics |
-| [Set Float Parameter](#Set-Float-Parameter) | 1013 | Set a device parameter floating-point value |
-| [Get Float Parameter](#Get-Float-Parameter) | 1014 | Get a device parameter floating-point value |
-| [Get Float Parameter Characteristics](#Get-Float-Parameter-Characteristics) | 1015 | Get a device floating-point parameter characteristics |
-| [Set Array Parameter](#Set-Array-Parameter) | 1016 | Set a device parameter array value |
-| [Get Array Parameter](#Get-Array-Parameter) | 1017 | Get a device parameter array value |
-| [Get Array Parameter Characteristics](#Get-Array-Parameter-Characteristics) | 1018 | Get a device array parameter characteristics |
-
-## Device Memory Commands
-
-| Name | Command ID | Description |
-| ---- | ---------- | ----------- |
-| [Read](#Read) | 1030 | Read memory locations from the device |
-| [Read Field](#Read-Field) | 1031 | Read memory fields from the device |
-| [Write](#Write) | 1032 | Write memory locations to the device |
-| [Write Field](#Write-Field) | 1033 | Write memory fields to the device |
-| [Write then Verify Write](#Write-And-Verify) | 1034 | Write memory locations to the device and then verify what was written |
-| [Write Field then Verify Write](#Write-Field-And-Verify) | 1035 | Write memory fields to the device and then verify what was written |
-
-## Device Output Commands
-
-| Name | Command ID | Description |
-| ---- | ---------- | ----------- |
-| [Read Device Output Voltage](#Read-Device-Output-Voltage) | 1040 | Read VOut voltage |
-| [Read Device Output Digital](#Read-Device-Output-Digital) | 1041 | Read digital value from the device |
-| [Read Device Output PWM](#Read-Device-Output-PWM) | 1042 | Read PWM from the device |
-| [Read Device Output SENT](#Read-Device-Output-SENT) | 1043 | Read SENT value from the device |
-| [Read Device Output SENT Slow Serial Data](#Read-Device-Output-SENT-Slow-Serial-Data) | 1044 | Read the SENT Slow Serial Data from the device |
-
-## Create Device
+### Create Device
 Create a device and assign it a port.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -59,7 +24,7 @@ Possible errors in the reply are kINVALIDPORTERROR when the port is not one this
 |4|error|int|2|The error response of the command|
 |6|device_id|uint|2|The device id of the created device|
 
-## Destroy Device
+### Destroy Device
 When the device is no longer needed, this command will remove it from the device table.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -76,7 +41,7 @@ Possible errors in the reply are kINVALIDDEVICEERROR when the device is not one 
 |4|command_number|uint|2|Unique number to match command and the reply to a thread on the originating source|
 |6|error|int|2|The error response of the command|
 
-## Get Devices
+### Get Devices
 This command will return the devices from the device table in the programmer.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -94,7 +59,20 @@ The error field will always be kNOERROR (0).
 |8|device_id|uint|2*count|Array of device ids|
 
 ## Device Parameter Commands
-## Set Parameter
+
+| Name | Command ID | Description |
+| ---- | ---------- | ----------- |
+| [Set Parameter](#Set-Parameter) | 1010 | Set a device parameter value |
+| [Get Parameter](#Get-Parameter) | 1011 | Get a device parameter value |
+| [Get Parameter Characteristics](#Get-Parameter-Characteristics) | 1012 | Get a device parameter characteristics |
+| [Set Float Parameter](#Set-Float-Parameter) | 1013 | Set a device parameter floating-point value |
+| [Get Float Parameter](#Get-Float-Parameter) | 1014 | Get a device parameter floating-point value |
+| [Get Float Parameter Characteristics](#Get-Float-Parameter-Characteristics) | 1015 | Get a device floating-point parameter characteristics |
+| [Set Array Parameter](#Set-Array-Parameter) | 1016 | Set a device parameter array value |
+| [Get Array Parameter](#Get-Array-Parameter) | 1017 | Get a device parameter array value |
+| [Get Array Parameter Characteristics](#Get-Array-Parameter-Characteristics) | 1018 | Get a device array parameter characteristics |
+
+### Set Parameter
 This command sets a uint or bool parameter.  A bool is false if it is 0 and true if it is not 0.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -111,7 +89,7 @@ The possible errors in the reply are kINVALIDDEVICEERROR when the device is not 
 |2|command_id|uint|2|Command id that is being replied to (1010)|
 |4|error|int|2|The error response of the command|
 
-## Get Parameter
+### Get Parameter
 This command returns a uint or bool parameter.  A bool is false if it is 0 and true if it is not 0.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -129,7 +107,7 @@ Possible errors in the reply are kINVALIDDEVICEERROR when the device is not one 
 |6|unused|uint|2|Unused|
 |8|value|uint|4|The parameter value|
 
-## Get Parameter Characteristics
+### Get Parameter Characteristics
 The get parameter characteristics command will return the parameter characteristics.
 - Type will be 1 = range, 2 = enumeration, 3 = bit enumeration. 
 - Count is the number of values in the values array. If the type is 1 (range) then there will be 2 values.
@@ -154,7 +132,7 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown parameter
 |12|values|uint|4*count|The possible values or the range of values depending on the type|
 | |value_names|char|length of string|The names of the values separated by a ‘;’|
 
-## Set Float Parameter
+### Set Float Parameter
 This command sets a floating-point parameter.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -171,7 +149,7 @@ The possible errors in the reply are kINVALIDDEVICEERROR when the device is not 
 |2|command_id|uint|2|Command id that is being replied to (1013)|
 |4|error|int|2|The error response of the command|
 
-## Get Float Parameter
+### Get Float Parameter
 This command returns a floating-point parameter value.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -188,7 +166,7 @@ Possible errors in the reply are kINVALIDDEVICEERROR when the device is not one 
 |6|unused|uint|2|Unused|
 |8|value|float|4|The parameter value|
 
-## Get Float Parameter Characteristics
+### Get Float Parameter Characteristics
 The get parameter characteristics command will return the current parameter characteristics.
 - Type will be 1 = range, 2 = enumeration, 3 = bit enumeration. 
 - Count is the number of values in the values array. If the type is 1 (range) then there will be 2 values.
@@ -213,7 +191,7 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown parameter
 |12|values|float|4*count|The possible values or the range of values depending on the type|
 | |value_names|char|length of string|The names of the values separated by a ‘;’|
 
-## Set Array Parameter
+### Set Array Parameter
 This command sets a uint array parameter.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -232,7 +210,7 @@ Possible errors in the reply are kINVALIDDEVICEERROR when the device is not one 
 |2|command_id|uint|2|Command id that is being replied to (1016)|
 |4|error|int|2|The error response of the command|
 
-## Get Array Parameter
+### Get Array Parameter
 This command returns a uint array parameter.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -250,7 +228,7 @@ Possible errors in the reply are kINVALIDDEVICEERROR when the device is not one 
 |6|value_length|uint|2|Length of the array|
 |8|value|uint|4* value_length|The parameter value|
 
-## Get Array Parameter Characteristics
+### Get Array Parameter Characteristics
 The get parameter characteristics command will return the desired parameter characteristics.
 - Type will be 1 = range. 
 - Count is the number of values in the values array. There will be 4 values. The first 2 are the minimum and maximum number of items in the array and the second 2 are the minimum and maximum values that can be put into the array.
@@ -274,10 +252,10 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown parameter
 |10|count|uint|2|The number of entries|
 |12|values|uint|16|values[0] = minimum number of items<br>values[1] = maximum number of items<br>values[2] = minimum value of item<br>values[3] = maximum value of item|
 
-## Parameter Values
+### Parameter Values
 Not all programmers will implement all parameters.
 
-### Device Parameter Values
+#### Device Parameter Values
 
 | Name | Value | Description |
 | ---- | ----- | ----------- |
@@ -329,7 +307,7 @@ Not all programmers will implement all parameters.
 | DeviceDirectMemoryMask | 45 | Mask used when verifying a write to a direct memory location (uint) |
 | DeviceInput | 46 | Where the device input (Analog, PWM, SENT) is received (uint)<br>0 = None<br>1 = VOut<br>2 = Icc<br>32-63 = Analog Input<br>64-96 = Digital Input |
 
-### Manchester Parameter Values
+#### Manchester Parameter Values
 | Name | Value | Description
 | ---- | ----- | ----------- |
 | ManchesterSyncSize | 2000 | Size of the initial sync in commands or replies in bits (uint) |
@@ -369,7 +347,7 @@ Not all programmers will implement all parameters.
 | ManchesterFieldSelect | 2034 | Field select value (uint) |
 | ManchesterHoldCommunicationEnable | 2035 | Manchester hold communication enable (bool) |
 
-### SENT Parameter Values
+#### SENT Parameter Values
 | Name | Value | Description |
 | ---- | ----- | ----------- |
 | SENTNumberOfNibbles | 4000 | Number of nibbles in sent message (uint) |
@@ -387,7 +365,18 @@ Not all programmers will implement all parameters.
 | SENTSamplePulseWidth | 4012 | ASENT and SSENT F_SAMPLE Pulse Width in ticks (uint) |
 | SENTPausePulse | 4013 | Is there a pause pulse when streaming SENT (bool) |
 
-## Device Memory Addresses
+## Device Memory Commands
+
+| Name | Command ID | Description |
+| ---- | ---------- | ----------- |
+| [Read](#Read) | 1030 | Read memory locations from the device |
+| [Read Field](#Read-Field) | 1031 | Read memory fields from the device |
+| [Write](#Write) | 1032 | Write memory locations to the device |
+| [Write Field](#Write-Field) | 1033 | Write memory fields to the device |
+| [Write then Verify Write](#Write-And-Verify) | 1034 | Write memory locations to the device and then verify what was written |
+| [Write Field then Verify Write](#Write-Field-And-Verify) | 1035 | Write memory fields to the device and then verify what was written |
+
+### Device Memory Addresses
 These commands are high level commands performing reads and writes of the memory of a device. In order for these commands to succeed, the protocol must be set and the protocol parameters must match what the device is expecting.
 If a hardware error affects the Vcc of the port then the kVCCHARDWAREERROR will be returned.
 If the device protocol is set to I2C and a hardware error affects the I2C of the port then the kI2CHARDWAREERROR will be returned.
@@ -395,7 +384,7 @@ If the device protocol is set to Manchester and ManchesterResponseInput is 1 or 
 If the device protocol is set to SPI and a hardware error affects the SPI of the port then the kSPIHARDWAREERROR will be returned.
 A memory address is a 32-bit unsigned number where the lower 24 bits are the address and the upper 8 bits are flags which describe the access. The flags are described in the table below.
 |Bit Name|Bit Number(s)|Description|
-|-|-|
+|-|-|-|
 |WriteOnly|31|When true, the memory location is write only, it does not respond to a read so just return a 0.|
 |MemorySpace|30|0 = direct memory access<br>1 = indirect memory access|
 |WriteMode|29|0 = default write mode<br>1 = don’t increment address between natural writes|
@@ -404,7 +393,7 @@ A memory address is a 32-bit unsigned number where the lower 24 bits are the add
 Possible errors in all the replys are kINVALIDDEVICEERROR when the device is not one in the device table this programmer has, kCOMMUNICATIONPROTOCOLNOTSETERROR if the communication protocol is not set, kBADCOMMUNICATIONPROTOCOLERROR if the protocol is not one where the read or write device memory is supported, kUNITIALIZEDERROR if a required device memory parameter is not set.
 In order for the read and write memory commands to correctly execute, a number of memory parameters need to be set. DeviceDirectMemoryWidth sets the size of a direct memory read or write. When a device has only direct memory then DeviceNumberOfIndirectMemories needs to be set to 0 otherwise it needs to be set to the number of indirect memories. If there are indirect memories then the following parameters need to be set: DeviceIndirectMemoryWidth , DeviceIndirectReadAddressRegister, DeviceIndirectReadAddressMask, DeviceIndirectReadDataRegister, DeviceIndirectReadDataWidth, DeviceIndirectReadDataDirection, DeviceIndirectReadControlRegister, DeviceIndirectReadCommand, DeviceIndirectReadStatusRegister, DeviceIndirectReadStatusMask, DeviceIndirectReadStatus, DeviceIndirectWriteAddressRegister, DeviceIndirectWriteAddressMask, DeviceIndirectWriteDataRegister, DeviceIndirectWriteDataWidth, DeviceIndirectWriteDataDirection, DeviceIndirectWriteControlRegister, DeviceIndirectWriteCommand, DeviceIndirectWriteStatusRegister, DeviceIndirectWriteStatusMask, DeviceIndirectWriteStatus and DeviceIndirectMemoryMask..
 
-## Read Device Memory
+### Read Device Memory
 
 Read the list of device memory addresses.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -430,7 +419,7 @@ Possible errors in the reply are kCRCERROR  if the protocol has a CRC and the re
 |2|status|uint|2|The status of the read from that address|
 |4|value|uint|4|Value read from the address|
 
-## Read Device Field
+### Read Device Field
 
 Read the list of device fields. If multiple fields are at the same memory address, then only one memory read should be done for those fields.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -462,7 +451,7 @@ Possible errors in the reply are kCRCERROR  if the protocol has a CRC and the re
 |2|error|int|2|The status response of the read from that address|
 |4|value|uint|4|Value read from the field right justified|
 
-## Write Device Memory
+### Write Device Memory
 
 Write the list of values to the device memory addresses.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -487,7 +476,7 @@ Possible errors in the reply are kEEPROMWRITEDISABLEDERROR if EEPROM write are d
 |6|count|uint|2|Number of addresses that were written|
 |8|errors|int|2*count|Write response for each address|
 
-## Write Device Field
+### Write Device Field
 
 Read the memory addresses from the device, fill in the field values then write the address back to the device.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -514,7 +503,7 @@ Possible errors in the reply are kCRCERROR  if the protocol has a CRC and the re
 |6|count|uint|2|Number of addresses that were written|
 |8|errors|int|2*count|Write response for each address|
 
-## Write Device Memory and Verify
+### Write Device Memory and Verify
 
 Write the list of values to the device memory addresses then read them back and verify that the writes were performed correctly. When verifying direct memory locations, use the parameter kDeviceDirectMemoryMask to mask out the ECC bits and for indirect memory use the parameter kDeviceIndirectMemoryMask.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -539,7 +528,7 @@ Possible errors in the reply are kNOTVERIFIEDERROR if the memory read does not m
 |6|count|uint|2|Number of addresses that were written|
 |8|errors|int|2*count|Write response for each address|
 
-## Write Device Field and Verify
+### Write Device Field and Verify
 
 Read the memory addresses from the device, fill in the field values then write the address back to the device then read the memory address back from the device and verify that the field values were correctly written.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
@@ -568,10 +557,18 @@ Possible errors in the reply are kNOTVERIFIEDERROR if the memory read does not m
 
 ## Device Output Commands
 
+| Name | Command ID | Description |
+| ---- | ---------- | ----------- |
+| [Read Device Output Voltage](#Read-Device-Output-Voltage) | 1040 | Read VOut voltage |
+| [Read Device Output Digital](#Read-Device-Output-Digital) | 1041 | Read digital value from the device |
+| [Read Device Output PWM](#Read-Device-Output-PWM) | 1042 | Read PWM from the device |
+| [Read Device Output SENT](#Read-Device-Output-SENT) | 1043 | Read SENT value from the device |
+| [Read Device Output SENT Slow Serial Data](#Read-Device-Output-SENT-Slow-Serial-Data) | 1044 | Read the SENT Slow Serial Data from the device |
+
 The device output commands will read from the device and return the read value.
 Possible errors in all of the replys are kINVALIDDEVICEERROR when the device is not one in the device table this programmer has.
 
-## Read Device Output Voltage
+### Read Device Output Voltage
 Read the voltage on device input.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -587,7 +584,7 @@ Read the voltage on device input.
 |6|unused|uint|2|Unused|
 |8|value|float|4|Voltage read|
 
-## Read Device Output Digital
+### Read Device Output Digital
 Perform a memory read of the device digital output address.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -604,7 +601,7 @@ Errors are the same as the Read memory command.
 |6|unused|uint|2|Unused|
 |8|value|int|4|Digital Data read|
 
-## Read Device Output PWM
+### Read Device Output PWM
 Read the duty cycle and frequency on VOut.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -621,7 +618,7 @@ Read the duty cycle and frequency on VOut.
 |8|duty_cycle|float|4|Duty Cycle read|
 |12|frequency|float|4|Frequency of the duty cycle|
 
-## Read Device Output SENT
+### Read Device Output SENT
 Read a SENT message on VOut. If the SENT mode is TSENT or SSENT, then send the trigger then read the SENT message, if the SENT mode is ASENT then send the addressing pulse and read the SENT message. If the parameter SENTType is 2 or higher than if there is a hardware error affecting Vout the command will return kVOUTHARDWAREERROR.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
@@ -638,7 +635,7 @@ Possible errors are kCRCERROR if the SENT message fails the CRC check, kTIMEOUTE
 |6|unused|uint|2|Unused|
 |8|value|uint|4|SENT message read|
 
-## Read Device Output SENT Slow Serial Data
+### Read Device Output SENT Slow Serial Data
 Read a SENT slow serial data on VOut. If the SENT mode is TSENT or SSENT, then send the trigger then read the SENT message, if the SENT mode is ASENT then send the addressing pulse and read the SENT message. The slow serial data is contained in a number of SENT messages, so the required number of messages are read to construct the slow serial data. If the parameter SENTType is 2 or higher than if there is a hardware error affecting Vout the command will return kVOUTHARDWAREERROR.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
