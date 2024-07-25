@@ -277,7 +277,7 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown parameter
 ## Parameter Values
 Not all programmers will implement all parameters.
 
-## Device Parameter Values
+### Device Parameter Values
 
 | Name | Value | Description |
 | ---- | ----- | ----------- |
@@ -329,7 +329,7 @@ Not all programmers will implement all parameters.
 | DeviceDirectMemoryMask | 45 | Mask used when verifying a write to a direct memory location (uint) |
 | DeviceInput | 46 | Where the device input (Analog, PWM, SENT) is received (uint)<br>0 = None<br>1 = VOut<br>2 = Icc<br>32-63 = Analog Input<br>64-96 = Digital Input |
 
-## Manchester Parameter Values
+### Manchester Parameter Values
 | Name | Value | Description
 | ---- | ----- | ----------- |
 | ManchesterSyncSize | 2000 | Size of the initial sync in commands or replies in bits (uint) |
@@ -369,7 +369,7 @@ Not all programmers will implement all parameters.
 | ManchesterFieldSelect | 2034 | Field select value (uint) |
 | ManchesterHoldCommunicationEnable | 2035 | Manchester hold communication enable (bool) |
 
-## SENT Parameter Values
+### SENT Parameter Values
 | Name | Value | Description |
 | ---- | ----- | ----------- |
 | SENTNumberOfNibbles | 4000 | Number of nibbles in sent message (uint) |
