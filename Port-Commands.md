@@ -5,14 +5,14 @@ These commands operate on ports. A port is a grouping of resources.
 | [Set VCC](#Set-Vcc) | 100 | Set the Vcc on the port to the desired voltage. Also send access codes to devices if desired |
 | [Get VCC](#Get-Vcc) | 101 | Get the voltage on the port |
 | [Get ICC](#Get-Icc) | 102 | Get the current being supplied by the port |
-| [Set Port Feature](#Set-Port-Feature) | 103 | Set the value of a feature for the port |
-| [Get Port Feature](#Get-Port-Feature) | 104 | Get the value of a feature of the port |
-| [Set Port Float Feature](#Set-Port-Float-Feature) | 105 | Set the floating-point value of a feature for the port |
-| [Get Port Float Feature](#Get-Port-Float-Feature) | 106 | Get the floating-point value of a feature of the port |
-| [Get Port Feature Characteristics](#Get-Port-Feature-Characteristics) | 107 | Get the characteristics of a feature of the port |
-| [Get Port Float Feature Characteristics](#Get-Port-Float-Feature-Characteristics) | 108 | Get the characteristics of a floating-point feature of the port |
-| [Get Port Errors](#Get-Port-Errors) | 109 | Return all of the currently latched errors for the port |
-| [Reset Port Errors](#Reset-Port-Errors) | 110 | Reset all of the latched errors of the port |
+| [Get Port Errors](#Get-Port-Errors) | 103 | Return all of the currently latched errors for the port |
+| [Reset Port Errors](#Reset-Port-Errors) | 104 | Reset all of the latched errors of the port |
+| [Set Port Feature](#Set-Port-Feature) | 110 | Set the value of a feature for the port |
+| [Get Port Feature](#Get-Port-Feature) | 111 | Get the value of a feature of the port |
+| [Get Port Feature Characteristics](#Get-Port-Feature-Characteristics) | 112 | Get the characteristics of a feature of the port |
+| [Set Port Float Feature](#Set-Port-Float-Feature) | 113 | Set the floating-point value of a feature for the port |
+| [Get Port Float Feature](#Get-Port-Float-Feature) | 114 | Get the floating-point value of a feature of the port |
+| [Get Port Float Feature Characteristics](#Get-Port-Float-Feature-Characteristics) | 115 | Get the characteristics of a floating-point feature of the port |
 
 ## Set Vcc
 The set Vcc command will set the Vcc for the desired port to the desired voltage. If the unlock field is not 0 then any device which is on the desired port and requires or requests an unlock access code at power up is sent it’s unlock access code. If a hardware error affects the Vcc of the port then the kVCCHARDWAREERROR will be returned.
@@ -66,12 +66,46 @@ The possible errors in the reply are kINVALIDPORTERROR when the port is not one 
 |6|unused|uint|2|Unused|
 |8|current|float|4|Current read from port (in amps)|
 
+## Get Port Errors
+The get errors command will return all the currently latched errors for the port.
+
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|command_size|uint|2|Size of the command including the command size word (6)|
+|2|command_id|uint|2|Command id (109)|
+|4|port|uint|2|Which port to perform command on|
+
+A possible error in the reply is kINVALIDPORTERROR  for an unknown port.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|reply_size|uint|2|Size of the reply including the reply size word (8 + 2*count)|
+|2|command_id|uint|2|Command id that is being replied to (103)|
+|4|error|int|2|The error response of the command|
+|6|count|uint|2|The number of errors|
+|8|errors|uint|2*count|The array of errors|
+
+## Reset Port Errors
+The reset errors command will reset all the currently latched errors. If the condition that is causing the error is still in effect, the error will be relatched.
+
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|command_size|uint|2|Size of the command including the command size word (6)|
+|2|command_id|uint|2|Command id (110)|
+|4|port|uint|2|Which port to perform command on|
+
+A possible error in the reply is kINVALIDPORTERROR  for an unknown port.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|reply_size|uint|2|Size of the reply including the reply size word (6)|
+|2|command_id|uint|2|Command id that is being replied to (104)|
+|4|error|int|2|The error response of the command|
+
 ## Set Port Feature
 The set feature command will set the feature on the desired port to the desired value.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (12)|
-|2|command_id|uint|2|Command id (103)|
+|2|command_id|uint|2|Command id (110)|
 |4|port|uint|2|Which port to perform command on|
 |6|feature|uint|2|Which feature to set|
 |10|value|uint|4|New feature value|
@@ -80,7 +114,7 @@ The possible errors in the reply are kINVALIDPORTERROR when the port is not one 
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (6)|
-|2|command_id|uint|2|Command id that is being replied to (103)|
+|2|command_id|uint|2|Command id that is being replied to (110)|
 |4|error|int|2|The error response of the command|
 
 ## Get Port Feature
@@ -88,7 +122,7 @@ The get feature command will return the current feature value.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (8)|
-|2|command_id|uint|2|Command id (104)|
+|2|command_id|uint|2|Command id (111)|
 |4|port|uint|2|Which port to perform command on|
 |6|feature|uint|2|Which feature to get|
 
@@ -96,45 +130,10 @@ The possible errors in the reply are kINVALIDPORTERROR when the port is not one 
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (12)|
-|2|command_id|uint|2|Command id that is being replied to (104)|
+|2|command_id|uint|2|Command id that is being replied to (111)|
 |4|error|int|2|The error response of the command|
 |6|unused|uint|2|Unused|
 |8|value|uint|4|The feature value|
-
-## Set Port Float Feature
-The set float feature command will set the feature on the desired port to the desired value.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (12)|
-|2|command_id|uint|2|Command id (105)|
-|4|port|uint|2|Which port to feature command on|
-|6|feature|uint|2|Which feature to set|
-|8|value|float|4|New feature value|
-
-The possible errors in the reply are kINVALIDPORTERROR when the port is not one this programmer has, kUNKNOWNPARAMETERERROR for an unknown feature and kBADPARAMETERVALUEERROR for a value which is not valid for the requested feature or kOUTOFRANGEERROR for features that have ranges of values.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (6)|
-|2|command_id|uint|2|Command id that is being replied to (105)|
-|4|error|int|2|The error response of the command|
-
-## Get Port Float Feature
-The get float feature command will return the current feature value.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (8)|
-|2|command_id|uint|2|Command id (106)|
-|4|port|uint|2|Which port to perform command on|
-|6|feature|uint|2|Which feature to get|
-
-The possible errors in the reply are kINVALIDPORTERROR when the port is not one this programmer has, kUNKNOWNPARAMETERERROR for an unknown feature.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (12)|
-|2|command_id|uint|2|Command id that is being replied to (106)|
-|4|error|int|2|The error response of the command|
-|6|unused|uint|2|Unused|
-|8|value|float|4|The feature value|
 
 ## Get Port Feature Characteristics
 The get feature characteristics command will return the current feature characteristics.
@@ -146,7 +145,7 @@ The get feature characteristics command will return the current feature characte
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (8)|
-|2|command_id|uint|2|Command id (107)|
+|2|command_id|uint|2|Command id (112)|
 |4|port|uint|2|Which port to perform command on|
 |6|feature|uint|2|Which feature to get|
 
@@ -154,13 +153,48 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown feature.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (12 + 4*count + length)|
-|2|command_id|uint|2|Command id that is being replied to (107)|
+|2|command_id|uint|2|Command id that is being replied to (112)|
 |4|error|int|2|The error response of the command|
 |6|unused|uint|2|Unused|
 |8|type|uint|2|The feature characteristics type|
 |10|count|uint|2|The number of entries|
 |12|values|uint|4*count|The possible values or the range of values depending on the type|
 |12+4*count|value_names|char|length of string|The names of the values separated by a ‘;’|
+
+## Set Port Float Feature
+The set float feature command will set the feature on the desired port to the desired value.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|command_size|uint|2|Size of the command including the command size word (12)|
+|2|command_id|uint|2|Command id (113)|
+|4|port|uint|2|Which port to feature command on|
+|6|feature|uint|2|Which feature to set|
+|8|value|float|4|New feature value|
+
+The possible errors in the reply are kINVALIDPORTERROR when the port is not one this programmer has, kUNKNOWNPARAMETERERROR for an unknown feature and kBADPARAMETERVALUEERROR for a value which is not valid for the requested feature or kOUTOFRANGEERROR for features that have ranges of values.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|reply_size|uint|2|Size of the reply including the reply size word (6)|
+|2|command_id|uint|2|Command id that is being replied to (113)|
+|4|error|int|2|The error response of the command|
+
+## Get Port Float Feature
+The get float feature command will return the current feature value.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|command_size|uint|2|Size of the command including the command size word (8)|
+|2|command_id|uint|2|Command id (114)|
+|4|port|uint|2|Which port to perform command on|
+|6|feature|uint|2|Which feature to get|
+
+The possible errors in the reply are kINVALIDPORTERROR when the port is not one this programmer has, kUNKNOWNPARAMETERERROR for an unknown feature.
+|Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
+|0|reply_size|uint|2|Size of the reply including the reply size word (12)|
+|2|command_id|uint|2|Command id that is being replied to (114)|
+|4|error|int|2|The error response of the command|
+|6|unused|uint|2|Unused|
+|8|value|float|4|The feature value|
 
 ## Get Port Float Feature Characteristics
 The get feature characteristics command will return the current feature value.
@@ -172,7 +206,7 @@ The get feature characteristics command will return the current feature value.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (8)|
-|2|command_id|uint|2|Command id (108)|
+|2|command_id|uint|2|Command id (115)|
 |4|port|uint|2|Which port to perform command on|
 |6|feature|uint|2|Which feature to get|
 
@@ -180,7 +214,7 @@ A possible error in the reply is kUNKNOWNPARAMETERERROR for an unknown feature.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (12 + 4*count + length)|
-|2|command_id|uint|2|Command id that is being replied to (108)|
+|2|command_id|uint|2|Command id that is being replied to (115)|
 |4|error|int|2|The error response of the command|
 |6|unused|uint|2|Unused|
 |8|type|uint|2|The feature characteristics type|
@@ -211,37 +245,3 @@ Port features control the port hardware and when they are set, change the port h
 |PortVccOverCurrentLimit | 16 | Port Overcurrent limit for Vcc in Amps (float)|
 |PortVoutOverCurrentLimitEnable | 17 | Enable Port Overcurrent limit for Vout (bool)|
 |PortVoutOverCurrentLimit | 18 | Port Overcurrent limit for Vout in Amps (float)|
-
-## Get Port Errors
-The get errors command will return all the currently latched errors for the port.
-
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (6)|
-|2|command_id|uint|2|Command id (109)|
-|4|port|uint|2|Which port to perform command on|
-
-A possible error in the reply is kINVALIDPORTERROR  for an unknown port.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (8 + 2*count)|
-|2|command_id|uint|2|Command id that is being replied to (109)|
-|4|error|int|2|The error response of the command|
-|6|count|uint|2|The number of errors|
-|8|errors|uint|2*count|The array of errors|
-
-## Reset Port Errors
-The reset errors command will reset all the currently latched errors. If the condition that is causing the error is still in effect, the error will be relatched.
-
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (6)|
-|2|command_id|uint|2|Command id (110)|
-|4|port|uint|2|Which port to perform command on|
-
-A possible error in the reply is kINVALIDPORTERROR  for an unknown port.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (6)|
-|2|command_id|uint|2|Command id that is being replied to (110)|
-|4|error|int|2|The error response of the command|
