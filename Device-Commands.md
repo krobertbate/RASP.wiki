@@ -385,9 +385,9 @@ If the device protocol is set to SPI and a hardware error affects the SPI of the
 A memory address is a 32-bit unsigned number where the lower 24 bits are the address and the upper 8 bits are flags which describe the access. The flags are described in the table below.
 |Bit Name|Bit Number(s)|Description|
 |-|-|-|
-|WriteOnly|31|When true, the memory location is write only, it does not respond to a read so just return a 0.|
+|WriteOnly|31|When true, the memory location is write only, it does not respond to a read so a 0 is returned.|
 |MemorySpace|30|0 = direct memory access<br>1 = indirect memory access|
-|WriteMode|29|0 = default write mode<br>1 = don’t increment address between natural writes|
+|WriteMode|29|0 = default write mode<br>1 = don’t increment address between writes|
 |Reserved|28:24|Currently unused but reserved for future purposes|
 
 Possible errors in all the replys are kINVALIDDEVICEERROR when the device is not one in the device table this programmer has, kCOMMUNICATIONPROTOCOLNOTSETERROR if the communication protocol is not set, kBADCOMMUNICATIONPROTOCOLERROR if the protocol is not one where the read or write device memory is supported, kUNITIALIZEDERROR if a required device memory parameter is not set.
