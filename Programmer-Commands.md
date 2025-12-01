@@ -89,7 +89,7 @@ The reset command forces the programmer to reset itself. The reply will always b
 
 ## Run Bootloader
 
-The run bootloader command forces the programmer to switch execution to the bootloader. If the access code is incorrect the reply will contain the error kCOMMAND_FAILED_ERROR otherwise it will contain kNO_ERROR (0) and the programmer jump to the bootloader code.
+The run bootloader command forces the programmer to switch execution to the bootloader. If the access code is incorrect the reply will contain the error kCOMMAND_FAILED_ERROR (3) otherwise it will contain kNO_ERROR (0) and the programmer jumps to the bootloader code.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|command_size|uint|2|Size of the command including the command size word (8)|
