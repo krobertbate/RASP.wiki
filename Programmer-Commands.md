@@ -4,8 +4,8 @@ These commands get information about the programmer, reset the programmer or upd
 | ---- | ---------- | ----------- |
 | [NoOp](#NoOp) | 0 | No Operation |
 | [Version](#Version) | 1 | Get the version, board id and unique id |
-| [Get Communication Characteristics](#Get-Communication-Characteristics) | 2 | Get the maximum size command |
-| [GetNumberOfPorts](#Get-Number-Of-Ports) | 3 | Get the number of ports this programmer supports |
+| [Get Communication Buffer Size](#Get-Communication-Buffer-Size) | 2 | Get the maximum size command |
+| [Get Number Of Ports](#Get-Number-Of-Ports) | 3 | Get the number of ports this programmer supports |
 | [Reset](#Reset) | 4 | Reset the programmer |
 | [Run Bootloader](#Run-Bootloader) | 5 | Switch execution to the bootloader |
 
