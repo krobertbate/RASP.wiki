@@ -33,7 +33,7 @@ This command requests the return of the version, a product id, the serial number
 |0|command_size|uint|2|Size of the command including the command size word (4)|
 |2|command_id|uint|2|Command id (1)
 
-The reply contains the product id (which is also the USB pid), the version of the firmware (major, minor, bug fix and build numbers) and the serial number. Optionally includes the name of the programmer. The error field will always be kNO_ERROR (0).
+The reply contains the product id (which is also the USB pid), the version of the firmware (major, minor, bug fix and build numbers) and the serial number which is an array of 4 uint32s. Optionally includes the name of the programmer. The error field will always be kNO_ERROR (0).
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
 |-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (28+size_of_name)|
@@ -44,7 +44,7 @@ The reply contains the product id (which is also the USB pid), the version of th
 |9|minor|uint|1|Minor version number|
 |10|bug|uint|1|Bug fix number|
 |11|build|uint|1|Build number|
-|12| serial_number |uint_32|16|Serial number|
+|12| serial_number |uint|16|Serial number|
 |28|name|char|1*size_of_name|Name of the programmer|
 
 ## Get Communication Buffer Size
