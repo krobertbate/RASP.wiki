@@ -13,8 +13,6 @@ These commands operate on ports. A port is a grouping of resources.
 | [Set Port Float Feature](#Set-Port-Float-Feature) | 1013 | Set the floating-point value of a feature for the port |
 | [Get Port Float Feature](#Get-Port-Float-Feature) | 1014 | Get the floating-point value of a feature of the port |
 | [Get Port Float Feature Characteristics](#Get-Port-Float-Feature-Characteristics) | 1015 | Get the characteristics of a floating-point feature of the port |
-| [Create Device](#Create-Device) | 1020 | Create a device that is connected to the port |
-| [Get Port Devices](#Get-Port-Devices) | 1021 | Get the devices currently connected to this port |
 
 ## Set Port Vcc
 The set port Vcc command will set the Vcc for the desired port to the desired voltage. If the unlock field is not 0 then any device which is on the desired port and requires or requests an unlock access code at power up is sent it’s unlock access code. If a hardware error affects the Vcc of the port then the kCOMMAND_FAILED_ERROR will be returned.
@@ -248,35 +246,3 @@ Port features control the port hardware and when they are set, change the port h
 |kPORT_VOUT_OVER_CURRENT_LIMIT_ENABLE_FEATURE | 18 | Enable Port Overcurrent limit for Vout (bool)|
 |kPORT_VOUT_OVER_CURRENT_LIMIT_FEATURE | 19 | Port Overcurrent limit for Vout in Amps (float)|
 
-## Create Device
-Create a device and assign it to a port.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (6)|
-|2|command_id|uint|2|Command id (1020)|
-|4|port|uint|2|Which port to perform command on|
-
-Possible errors in the reply are kINVALID_PORT_ERROR when the port is not one this programmer has, kTOO_MANY_DEVICES_ERROR if there are already the maximum number of devices on the port or the programmer.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (8)|
-|2|command_id|uint|2|Command id that is being replied to (1020)|
-|4|error|int|2|The error response of the command|
-|6|device_id|uint|2|The device id created|
-
-## Get Port Devices
-Return an array of device ids that are assigned to this port.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|command_size|uint|2|Size of the command including the command size word (6)|
-|2|command_id|uint|2|Command id (1021)|
-|4|port|uint|2|Which port to perform command on|
-
-Possible errors in the reply are kINVALID_PORT_ERROR when the port is not one this programmer has.
-|Offset (decimal)|Field|Type|Size (bytes)|Description|
-|-|-|-|-|-|
-|0|reply_size|uint|2|Size of the reply including the reply size word (8+2*count)|
-|2|command_id|uint|2|Command id that is being replied to (1021)|
-|4|error|int|2|The error response of the command|
-|6|count|uint|2|The number of devices|
-|8|device_ids|uint|2*count|The device ids|
