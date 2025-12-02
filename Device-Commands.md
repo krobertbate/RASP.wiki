@@ -158,6 +158,7 @@ This command returns a floating-point parameter value.
 
 Possible errors in the reply are kINVALID_DEVICE_ERROR when the device is not one in the device table this programmer has, kUNKNOWN_PARAMETER_ERROR if the parameter is not one that is recognized.
 |Offset (decimal)|Field|Type|Size (bytes)|Description|
+|-|-|-|-|-|
 |0|reply_size|uint|2|Size of the reply including the reply size word (12)|
 |2|command_id|uint|2|Command id that is being replied to (1014)|
 |4|error|int|2|The error response of the command|
@@ -166,7 +167,7 @@ Possible errors in the reply are kINVALID_DEVICE_ERROR when the device is not on
 
 ### Get Float Parameter Characteristics
 The get parameter characteristics command will return the current parameter characteristics.
-- Type will be 1 = range, 2 = enumeration, 3 = bit enumeration. 
+- Type will be 1 = range, 2 = enumeration. 
 - Count is the number of values in the values array. If the type is 1 (range) then there will be 2 values.
 - Values are an array of values.
 - Value_names is a string where each value can have a name that is separated by ‘;’.
